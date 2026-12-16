@@ -1,0 +1,225 @@
+<!-- Анимированный SVG: модульная котельная → теплообменник → пятиэтажный дом. Анимации — в boiler-house-scene.scss -->
+<svg
+  viewBox="0 0 500 220"
+  role="img"
+  aria-label="Модульная котельная: горелка, теплообменник, пятиэтажный дом"
+>
+  <defs>
+    <linearGradient id="pnr-module" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f5fd0" />
+      <stop offset="100%" stop-color="#123d8a" />
+    </linearGradient>
+    <radialGradient id="pnr-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c1a" stop-opacity=".55" />
+      <stop offset="100%" stop-color="#ff8c1a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pnr-heat" gradientUnits="userSpaceOnUse" x1="210" y1="0" x2="300" y2="0">
+      <stop offset="0%" stop-color="#ff8c1a" />
+      <stop offset="35%" stop-color="#ffc24d" />
+      <stop offset="65%" stop-color="#6db9ff" />
+      <stop offset="100%" stop-color="#2b7cd3" />
+    </linearGradient>
+    <linearGradient id="pnr-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3a8" />
+      <stop offset="100%" stop-color="#ff9800" />
+    </linearGradient>
+  </defs>
+
+  <!-- Земля / тротуар -->
+  <rect x="0" y="186" width="500" height="30" fill="#dde6f1" />
+  <line
+    x1="20"
+    y1="203"
+    x2="480"
+    y2="203"
+    stroke="#c0cfe0"
+    stroke-width="1"
+    stroke-dasharray="10 6"
+  />
+
+  <!-- ===== Трубы: котёл → теплообменник ===== -->
+  <g stroke-linecap="round" fill="none">
+    <!-- Подача (горячая) -->
+    <line x1="174" y1="140" x2="196" y2="140" stroke="#ff8c1a" stroke-width="6" />
+    <line
+      x1="174"
+      y1="140"
+      x2="196"
+      y2="140"
+      stroke="#ffd24d"
+      stroke-width="2"
+      class="flow"
+      opacity=".9"
+    />
+    <!-- Обратка (холодная) -->
+    <line x1="174" y1="170" x2="196" y2="170" stroke="#2b7cd3" stroke-width="6" />
+    <line
+      x1="174"
+      y1="170"
+      x2="196"
+      y2="170"
+      stroke="#6db9ff"
+      stroke-width="2"
+      class="flow"
+      opacity=".9"
+    />
+  </g>
+
+  <!-- ===== Трубы: теплообменник → дом ===== -->
+  <g stroke-linecap="round" fill="none">
+    <line x1="314" y1="140" x2="340" y2="140" stroke="#ff8c1a" stroke-width="6" />
+    <line
+      x1="314"
+      y1="140"
+      x2="340"
+      y2="140"
+      stroke="#ffd24d"
+      stroke-width="2"
+      class="flow"
+      opacity=".9"
+    />
+    <line x1="314" y1="170" x2="340" y2="170" stroke="#2b7cd3" stroke-width="6" />
+    <line
+      x1="314"
+      y1="170"
+      x2="340"
+      y2="170"
+      stroke="#6db9ff"
+      stroke-width="2"
+      class="flow"
+      opacity=".9"
+    />
+  </g>
+
+  <!-- ============ МОДУЛЬ 02 (горелка) ============ -->
+  <g>
+    <rect x="26" y="102" width="148" height="84" rx="6" fill="url(#pnr-module)" />
+    <rect x="26" y="102" width="148" height="14" rx="6" fill="#ffffff" opacity=".2" />
+
+    <rect x="62" y="126" width="76" height="44" rx="5" fill="#0b2354" />
+    <circle cx="100" cy="152" r="38" fill="url(#pnr-glow)" />
+
+    <g class="flame-outer">
+      <path
+        d="M100 118 C90 132 85 140 85 150 C85 159 92 165 100 165 C108 165 115 159 115 150 C115 142 109 136 106 128 C104 136 102 138 100 136 C101 129 101 123 100 118Z"
+        fill="#ff7a00"
+      />
+    </g>
+    <g class="flame-inner">
+      <path
+        d="M100 136 C96 143 93 147 93 153 C93 158 96 161 100 161 C104 161 107 158 107 153 C107 149 105 146 103 144 C103 147 102 148 100 147 C100 142 100 139 100 136Z"
+        fill="#ffd24d"
+      />
+    </g>
+
+    <circle class="led" cx="156" cy="122" r="4" fill="#ff8c1a" />
+    <text x="100" y="181" fill="#eaf1fb" font-size="9" font-family="monospace" text-anchor="middle">
+      КОТЕЛЬ
+    </text>
+  </g>
+
+  <!-- Дымоход и пар -->
+  <rect x="90" y="68" width="20" height="34" rx="3" fill="#17428f" />
+  <g fill="#9fc0ea">
+    <circle class="steam" cx="95" cy="58" r="6" opacity="0" />
+    <circle class="steam s2" cx="107" cy="52" r="8" opacity="0" />
+    <circle class="steam s3" cx="90" cy="46" r="5" opacity="0" />
+  </g>
+
+  <!-- ============ ТЕПЛООБМЕННИК ============ -->
+  <g>
+    <rect x="200" y="118" width="110" height="68" rx="4" fill="#123d8a" />
+    <rect x="200" y="118" width="110" height="8" rx="4" fill="#ffffff" opacity=".15" />
+
+    <!-- Пластины (градиент горячее → холоднее) -->
+    <g fill="url(#pnr-heat)">
+      <rect x="214" y="128" width="6" height="40" rx="1" />
+      <rect x="226" y="128" width="6" height="40" rx="1" />
+      <rect x="238" y="128" width="6" height="40" rx="1" />
+      <rect x="250" y="128" width="6" height="40" rx="1" />
+      <rect x="262" y="128" width="6" height="40" rx="1" />
+      <rect x="274" y="128" width="6" height="40" rx="1" />
+      <rect x="286" y="128" width="6" height="40" rx="1" />
+    </g>
+
+    <!-- Фланцы слева (подача/обратка) -->
+    <rect x="196" y="136" width="8" height="8" rx="1" fill="#ff8c1a" />
+    <rect x="196" y="166" width="8" height="8" rx="1" fill="#2b7cd3" />
+    <!-- Фланцы справа -->
+    <rect x="306" y="136" width="8" height="8" rx="1" fill="#ff8c1a" />
+    <rect x="306" y="166" width="8" height="8" rx="1" fill="#2b7cd3" />
+
+    <text x="255" y="181" fill="#eaf1fb" font-size="9" font-family="monospace" text-anchor="middle">
+      ТЕПЛООБМЕННИК
+    </text>
+  </g>
+
+  <!-- ============ ДОМ: 5-ЭТАЖКА ============ -->
+  <g>
+    <!-- Корпус -->
+    <rect x="340" y="81" width="130" height="105" rx="2" fill="#8aa4c4" />
+    <rect x="340" y="81" width="14" height="105" fill="#000000" opacity=".08" />
+
+    <!-- Парапет -->
+    <rect x="336" y="76" width="138" height="8" rx="2" fill="#6d88a3" />
+    <rect x="336" y="76" width="138" height="3" fill="#ffffff" opacity=".15" />
+
+    <!-- Водосточная труба -->
+    <rect x="340" y="84" width="3" height="102" fill="#5b7691" opacity=".5" />
+
+    <!-- 5 этаж -->
+    <g>
+      <rect x="355" y="86" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="383" y="86" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="411" y="86" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="439" y="86" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+    </g>
+    <!-- 4 этаж -->
+    <g>
+      <rect x="355" y="107" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="383" y="107" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="411" y="107" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="439" y="107" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+    </g>
+    <!-- 3 этаж: окно с горячей водой -->
+    <g>
+      <rect x="355" y="128" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="383" y="128" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="411" y="128" width="16" height="12" rx="1" fill="url(#pnr-warm)" stroke="#fff" />
+      <path
+        d="M419 130 C416 134 414 137 414 139 C414 141.5 416 143 419 143 C422 143 424 141.5 424 139 C424 137 422 134 419 130Z"
+        fill="#2196f3"
+      />
+      <ellipse cx="416" cy="138" rx="1.2" ry="2" fill="#fff" opacity=".7" />
+      <rect x="439" y="128" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+    </g>
+    <!-- 2 этаж: окно с тёплой батареей -->
+    <g>
+      <rect x="355" y="149" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="383" y="149" width="16" height="12" rx="1" fill="url(#pnr-warm)" stroke="#fff" />
+      <g fill="#b04d00">
+        <rect x="386" y="151" width="1.5" height="8" />
+        <rect x="389.5" y="151" width="1.5" height="8" />
+        <rect x="393" y="151" width="1.5" height="8" />
+        <rect x="396.5" y="151" width="1.5" height="8" />
+      </g>
+      <rect x="411" y="149" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="439" y="149" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+    </g>
+    <!-- 1 этаж: два окна + подъезд -->
+    <g>
+      <rect x="355" y="170" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+      <rect x="383" y="170" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+
+      <!-- Дверь подъезда -->
+      <rect x="412" y="160" width="14" height="26" rx="1" fill="#0e2a5c" />
+      <rect x="414" y="163" width="10" height="8" rx="1" fill="#4a6f99" />
+      <circle cx="423" cy="174" r="1.5" fill="#ffd24d" />
+
+      <rect x="439" y="170" width="16" height="12" rx="1" fill="#cfe3f5" stroke="#fff" />
+
+      <!-- Козырёк над дверью -->
+      <rect x="408" y="156" width="22" height="4" rx="1" fill="#6d88a3" />
+    </g>
+  </g>
+</svg>
