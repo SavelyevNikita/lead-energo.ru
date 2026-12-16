@@ -56,7 +56,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ## Deploying to GitHub Pages
 
-The site is published at [lead-energo.ru](https://lead-energo.ru) by the `Deploy to GitHub Pages` workflow (`.github/workflows/deploy.yml`) on every push to `main`.
+The site is published at [lead-energo.ru](https://lead-energo.ru) by the `Deploy to GitHub Pages` workflow (`.github/workflows/deploy.yml`) on every push to `master`.
 
 One-time setup in the GitHub repository:
 

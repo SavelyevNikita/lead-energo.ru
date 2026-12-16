@@ -4,7 +4,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 # Allow only one concurrent deployment. Runs queued in between are skipped in favour of the latest
