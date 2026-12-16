@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { GearsIcon } from './gears-icon/gears-icon';
+import { BoilerHouseScene } from './boiler-house-scene/boiler-house-scene';
 
 @Component({
-  imports: [GearsIcon],
+  imports: [BoilerHouseScene],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

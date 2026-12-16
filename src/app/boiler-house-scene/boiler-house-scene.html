@@ -1,0 +1,107 @@
+<!-- Анимированный SVG: модульная котельная на пусконаладке. Анимации — в boiler-house-scene.scss -->
+<svg viewBox="0 0 480 250" role="img" aria-label="Модульная котельная на пусконаладке">
+  <defs>
+    <linearGradient id="pnr-module" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f5fd0" />
+      <stop offset="100%" stop-color="#123d8a" />
+    </linearGradient>
+    <linearGradient id="pnr-pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8aa4c4" />
+      <stop offset="50%" stop-color="#c8d8ec" />
+      <stop offset="100%" stop-color="#8aa4c4" />
+    </linearGradient>
+    <radialGradient id="pnr-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c1a" stop-opacity=".55" />
+      <stop offset="100%" stop-color="#ff8c1a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Основание -->
+  <rect x="40" y="204" width="400" height="12" rx="6" fill="#dbe4ef" />
+  <line x1="60" y1="210" x2="420" y2="210" stroke="#b9c8dc" stroke-dasharray="8 6" />
+
+  <!-- Общая магистраль -->
+  <path d="M60 186 H420" stroke="url(#pnr-pipe)" stroke-width="8" stroke-linecap="round" />
+  <path d="M60 186 H420" stroke="#ff8c1a" stroke-width="2.5" class="flow" />
+
+  <!-- Модуль 1 -->
+  <g>
+    <rect x="58" y="118" width="88" height="68" rx="6" fill="url(#pnr-module)" />
+    <rect x="58" y="118" width="88" height="12" rx="6" fill="#ffffff" opacity=".18" />
+    <rect x="70" y="142" width="32" height="22" rx="3" fill="#0d2c66" />
+    <line x1="74" y1="149" x2="98" y2="149" stroke="#6d98d8" stroke-width="2" />
+    <line x1="74" y1="156" x2="92" y2="156" stroke="#6d98d8" stroke-width="2" />
+    <circle class="led" cx="128" cy="134" r="4" fill="#ff8c1a" />
+    <text x="68" y="175" fill="#eaf1fb" font-size="9" font-family="monospace">МОДУЛЬ 01</text>
+  </g>
+
+  <!-- Модуль 2 (центральный, горелка) -->
+  <g>
+    <rect x="166" y="102" width="148" height="84" rx="6" fill="url(#pnr-module)" />
+    <rect x="166" y="102" width="148" height="14" rx="6" fill="#ffffff" opacity=".2" />
+
+    <!-- Топка -->
+    <rect x="202" y="126" width="76" height="44" rx="5" fill="#0b2354" />
+    <circle cx="240" cy="152" r="38" fill="url(#pnr-glow)" />
+    <g class="flame-outer">
+      <path
+        d="M240 118 C230 132 225 140 225 150 C225 159 232 165 240 165 C248 165 255 159 255 150 C255 142 249 136 246 128 C244 136 242 138 240 136 C241 129 241 123 240 118Z"
+        fill="#ff7a00"
+      />
+    </g>
+    <g class="flame-inner">
+      <path
+        d="M240 136 C236 143 233 147 233 153 C233 158 236 161 240 161 C244 161 247 158 247 153 C247 149 245 146 243 144 C243 147 242 148 240 147 C240 142 240 139 240 136Z"
+        fill="#ffd24d"
+      />
+    </g>
+    <circle class="led d1" cx="296" cy="122" r="4" fill="#ff8c1a" />
+    <text x="184" y="180" fill="#eaf1fb" font-size="9" font-family="monospace">
+      МОДУЛЬ 02 • ГОРЕЛКА
+    </text>
+  </g>
+
+  <!-- Модуль 3 (с манометром) -->
+  <g>
+    <rect x="334" y="118" width="88" height="68" rx="6" fill="url(#pnr-module)" />
+    <rect x="334" y="118" width="88" height="12" rx="6" fill="#ffffff" opacity=".18" />
+    <circle cx="364" cy="152" r="13" fill="#0b2354" stroke="#7aa0d4" stroke-width="2" />
+    <line
+      class="needle"
+      x1="364"
+      y1="152"
+      x2="364"
+      y2="142"
+      stroke="#ffd24d"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <circle cx="364" cy="152" r="2.2" fill="#ffffff" />
+    <rect x="386" y="140" width="26" height="24" rx="3" fill="#0b2354" />
+    <circle class="led d2" cx="404" cy="134" r="4" fill="#ff8c1a" />
+    <text x="344" y="175" fill="#eaf1fb" font-size="9" font-family="monospace">МОДУЛЬ 03</text>
+  </g>
+
+  <!-- Дымоход и пар -->
+  <rect x="230" y="68" width="20" height="34" rx="3" fill="#17428f" />
+  <g fill="#9fc0ea">
+    <circle class="steam" cx="235" cy="58" r="6" opacity="0" />
+    <circle class="steam s2" cx="247" cy="52" r="8" opacity="0" />
+    <circle class="steam s3" cx="230" cy="46" r="5" opacity="0" />
+  </g>
+
+  <!-- ПНР: гаечный ключ и щит автоматики -->
+  <g>
+    <rect x="312" y="56" width="58" height="26" rx="4" fill="#eaf1fb" stroke="#9fb6d4" />
+    <path d="M324 69 L330 62 L328 68 L336 66 L329 74 L332 69 Z" fill="#ff8c1a" />
+    <text x="342" y="73" fill="#3c5a80" font-size="9" font-family="monospace">ПНР</text>
+    <path d="M312 82 V102" stroke="#9fb6d4" stroke-width="2" />
+
+    <!-- Ключ -->
+    <g class="wrench">
+      <path d="M356 54 L372 70" stroke="#5c7da8" stroke-width="5" stroke-linecap="round" />
+      <circle cx="376" cy="74" r="7" fill="none" stroke="#5c7da8" stroke-width="4" />
+      <rect x="349" y="47" width="11" height="11" rx="2" fill="#5c7da8" />
+    </g>
+  </g>
+</svg>

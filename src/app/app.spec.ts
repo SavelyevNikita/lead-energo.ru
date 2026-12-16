@@ -18,13 +18,13 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Сайт в разработке');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Сайт на пусконаладке');
   });
 
-  it('should render the gears icon', async () => {
+  it('should render the boiler house scene', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-gears-icon svg')).not.toBeNull();
+    expect(compiled.querySelector('app-boiler-house-scene svg')).not.toBeNull();
   });
 });

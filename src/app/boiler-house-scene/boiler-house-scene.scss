@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flame-outer {
+  transform-origin: 240px 148px;
+  animation: flame-pulse 1.5s ease-in-out infinite;
+}
+
+.flame-inner {
+  transform-origin: 240px 151px;
+  animation: flame-pulse 1s ease-in-out infinite reverse;
+}
+
+@keyframes flame-pulse {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 0.95;
+  }
+
+  50% {
+    transform: scale(1.08, 0.93);
+    opacity: 1;
+  }
+}
+
+// Each puff grows around its own centre; without this the scaling would happen around the canvas
+// origin and throw the puffs far to the sides of the chimney.
+.steam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: steam-rise 3s ease-in-out infinite;
+}
+
+.steam.s2 {
+  animation-delay: 1s;
+}
+
+.steam.s3 {
+  animation-delay: 1.9s;
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(6px) scale(0.8);
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-28px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.led {
+  animation: led-blink 2.2s ease-in-out infinite;
+}
+
+.led.d1 {
+  animation-delay: 0.3s;
+}
+
+.led.d2 {
+  animation-delay: 0.6s;
+}
+
+.led.d3 {
+  animation-delay: 0.9s;
+}
+
+@keyframes led-blink {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.needle {
+  // The axis of the gauge: the needle is drawn from (364, 152), the centre of the dial.
+  transform-origin: 364px 152px;
+  animation: gauge-sway 3.4s ease-in-out infinite;
+}
+
+@keyframes gauge-sway {
+  0%,
+  100% {
+    transform: rotate(-30deg);
+  }
+
+  45% {
+    transform: rotate(32deg);
+  }
+
+  60% {
+    transform: rotate(36deg);
+  }
+
+  78% {
+    transform: rotate(-12deg);
+  }
+}
+
+.flow {
+  stroke-dasharray: 6 7;
+  animation: flow-move 2s linear infinite;
+}
+
+@keyframes flow-move {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.wrench {
+  transform-origin: 356px 66px;
+  animation: wrench-turn 3.6s ease-in-out infinite;
+}
+
+@keyframes wrench-turn {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame-outer,
+  .flame-inner,
+  .steam,
+  .led,
+  .needle,
+  .flow,
+  .wrench {
+    animation: none;
+  }
+}
